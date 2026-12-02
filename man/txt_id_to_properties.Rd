@@ -17,12 +17,12 @@ gathering, ....
 Gets the list of the properties corresponding to the identifier of a moniker
 }
 \examples{
-\dontshow{if (rjd3jars::check_java_version(silent = TRUE)) withAutoprint(\{ # examplesIf}
-\donttest{
-set_txt_paths(system.file("extdata", package = "rjd3providers"))
-txt_15 <- txt_series("ABS.csv", series = 15, delimiter = "COMMA")
-id<-txt_15$moniker$id
-print(txt_id_to_properties(id))
+if (rjd3jars::check_java_version(silent = TRUE)) {
+    \donttest{
+    set_txt_paths(system.file("extdata", package = "rjd3providers"))
+    txt_15 <- txt_series("ABS.csv", series = 15, delimiter = "COMMA")
+    id<-txt_15$moniker$id
+    print(txt_id_to_properties(id))
+    }
 }
-\dontshow{\}) # examplesIf}
 }
