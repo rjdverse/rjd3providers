@@ -249,10 +249,12 @@ set_txt_paths <- function(paths) {
 #'
 #' @export
 #'
-#' @examplesIf rjd3jars::check_java_version(silent = TRUE)
-#' \donttest{
-#' set_txt_paths(system.file("extdata", package = "rjd3providers"))
-#' txt_all <- txt_content("ABS.csv", delimiter = "COMMA")
+#' @examples
+#' if (rjd3jars::check_java_version(silent = TRUE)) {
+#'     \donttest{
+#'     set_txt_paths(system.file("extdata", package = "rjd3providers"))
+#'     txt_all <- txt_content("ABS.csv", delimiter = "COMMA")
+#'     }
 #' }
 txt_content <- function(
     file,
@@ -325,10 +327,12 @@ txt_content <- function(
 #'
 #' @export
 #'
-#' @examplesIf rjd3jars::check_java_version(silent = TRUE)
-#' \donttest{
-#' set_txt_paths(system.file("extdata", package = "rjd3providers"))
-#' all <- txt_data("ABS.csv", delimiter = "COMMA")
+#' @examples
+#' if (rjd3jars::check_java_version(silent = TRUE)) {
+#'     \donttest{
+#'     set_txt_paths(system.file("extdata", package = "rjd3providers"))
+#'     all <- txt_data("ABS.csv", delimiter = "COMMA")
+#'     }
 #' }
 txt_data <- function(
     file,
@@ -407,11 +411,13 @@ txt_data <- function(
 #' @returns Returns the specified time series
 #' @export
 #'
-#' @examplesIf rjd3jars::check_java_version(silent = TRUE)
-#' \donttest{
-#' set_txt_paths(system.file("extdata", package = "rjd3providers"))
-#' txt_15 <- txt_series("ABS.csv", series = 15, delimiter = "COMMA")
-#' txt_09 <- txt_series("ABS.csv", series = "0.2.09.10.M", delimiter = "COMMA")
+#' @examples
+#' if (rjd3jars::check_java_version(silent = TRUE)) {
+#'     \donttest{
+#'     set_txt_paths(system.file("extdata", package = "rjd3providers"))
+#'     txt_15 <- txt_series("ABS.csv", series = 15, delimiter = "COMMA")
+#'     txt_09 <- txt_series("ABS.csv", series = "0.2.09.10.M", delimiter = "COMMA")
+#'     }
 #' }
 txt_series <- function(
     file,
@@ -483,19 +489,21 @@ txt_series <- function(
 #'
 #' @export
 #'
-#' @examplesIf rjd3jars::check_java_version(silent = TRUE)
-#' \donttest{
-#' set_txt_paths(system.file("extdata", package = "rjd3providers"))
-#' txt_15 <- txt_series("ABS.csv", series = 15, delimiter = "COMMA")
-#' id<-txt_15$moniker$id
-#' source<-txt_name()
-#' props<-txt_id_to_properties(id)
-#' props$gathering$period<-4
-#' props$gathering$aggregation<-"Max"
-#' M<-rjd3toolkit::to_ts(txt_name(), txt_properties_to_id(props))
-#' props$gathering$aggregation<-"Min"
-#' m<-rjd3toolkit::to_ts(txt_name(), txt_properties_to_id(props))
-#' ts.plot(ts.union(M$data,m$data), col=c("red", "blue"))
+#' @examples
+#' if (rjd3jars::check_java_version(silent = TRUE)) {
+#'     \donttest{
+#'     set_txt_paths(system.file("extdata", package = "rjd3providers"))
+#'     txt_15 <- txt_series("ABS.csv", series = 15, delimiter = "COMMA")
+#'     id<-txt_15$moniker$id
+#'     source<-txt_name()
+#'     props<-txt_id_to_properties(id)
+#'     props$gathering$period<-4
+#'     props$gathering$aggregation<-"Max"
+#'     M<-rjd3toolkit::to_ts(txt_name(), txt_properties_to_id(props))
+#'     props$gathering$aggregation<-"Min"
+#'     m<-rjd3toolkit::to_ts(txt_name(), txt_properties_to_id(props))
+#'     ts.plot(ts.union(M$data,m$data), col=c("red", "blue"))
+#'     }
 #' }
 txt_properties_to_id <- function(props) {
     jset <- .r2jd_txt_id(props)
@@ -512,12 +520,14 @@ txt_properties_to_id <- function(props) {
 #'
 #' @export
 #'
-#' @examplesIf rjd3jars::check_java_version(silent = TRUE)
-#' \donttest{
-#' set_txt_paths(system.file("extdata", package = "rjd3providers"))
-#' txt_15 <- txt_series("ABS.csv", series = 15, delimiter = "COMMA")
-#' id<-txt_15$moniker$id
-#' print(txt_id_to_properties(id))
+#' @examples
+#' if (rjd3jars::check_java_version(silent = TRUE)) {
+#'     \donttest{
+#'     set_txt_paths(system.file("extdata", package = "rjd3providers"))
+#'     txt_15 <- txt_series("ABS.csv", series = 15, delimiter = "COMMA")
+#'     id<-txt_15$moniker$id
+#'     print(txt_id_to_properties(id))
+#'     }
 #' }
 txt_id_to_properties <- function(id) {
     jset <- .jcall(
@@ -539,12 +549,14 @@ txt_id_to_properties <- function(id) {
 #'
 #' @export
 #'
-#' @examplesIf rjd3jars::check_java_version(silent = TRUE)
-#' \donttest{
-#' set_txt_paths(system.file("extdata", package = "rjd3providers"))
-#' txt_15 <- txt_series("ABS.csv", series = 15, delimiter = "COMMA")
-#' id<-txt_15$moniker$id
-#' txt_change_file(id, "test.csv")
+#' @examples
+#' if (rjd3jars::check_java_version(silent = TRUE)) {
+#'     \donttest{
+#'     set_txt_paths(system.file("extdata", package = "rjd3providers"))
+#'     txt_15 <- txt_series("ABS.csv", series = 15, delimiter = "COMMA")
+#'     id<-txt_15$moniker$id
+#'     txt_change_file(id, "test.csv")
+#'     }
 #' }
 txt_change_file <- function(id, nfile, ofile = NULL) {
     if (is.null(ofile)) {
