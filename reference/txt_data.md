@@ -94,8 +94,10 @@ A ts collection with all the series
 ## Examples
 
 ``` r
-# \donttest{
-set_txt_paths(system.file("extdata", package = "rjd3providers"))
-all <- txt_data("ABS.csv", delimiter = "COMMA")
-# }
+if (rjd3jars::check_java_version(silent = TRUE)) {
+    # \donttest{
+    set_txt_paths(system.file("extdata", package = "rjd3providers"))
+    all <- txt_data("ABS.csv", delimiter = "COMMA")
+    # }
+}
 ```
