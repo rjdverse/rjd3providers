@@ -1,7 +1,7 @@
 Type: Package
 Package: rjd3providers
 Title: Interface to 'JDemetra+' 3.x Time Series Analysis Software
-Version: 3.10.0
+Version: 3.10.0.9000
 Authors@R: c(
     person("Jean", "Palate", , "jean.palate@nbb.be", role = "aut"),
     person("Alessandro", "Piovani", , "alessandro.piovani@istat.it", role = c("aut", "cre", "cph")),
@@ -22,6 +22,9 @@ Imports:
     rJava (>= 1.0-6),
     rjd3jars (>= 0.0.7),
     rjd3toolkit (>= 3.10.0)
+Remotes: 
+    github::rjdverse/rjd3jars,
+    github::rjdverse/rjd3toolkit
 Config/roxygen2/version: 8.1.1
 Encoding: UTF-8
 Language: en-GB
