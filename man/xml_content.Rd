@@ -19,11 +19,11 @@ grouped by collection.
 Provides the content of an xml file designed for time series.
 }
 \examples{
-\dontshow{if (rjd3jars::check_java_version(silent = TRUE)) withAutoprint(\{ # examplesIf}
-\donttest{
-set_xml_paths(system.file("extdata", package = "rjd3providers"))
-xml_content("Prod.xml")
-print(xml_content)
+if (rjd3jars::check_java_version(silent = TRUE)) {
+    \donttest{
+    set_xml_paths(system.file("extdata", package = "rjd3providers"))
+    xml_content("Prod.xml")
+    print(xml_content)
+    }
 }
-\dontshow{\}) # examplesIf}
 }

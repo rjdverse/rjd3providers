@@ -67,11 +67,11 @@ Returns the specified time series
 Retrieves a time series from a a text file (.txt, .csv...)
 }
 \examples{
-\dontshow{if (rjd3jars::check_java_version(silent = TRUE)) withAutoprint(\{ # examplesIf}
-\donttest{
-set_txt_paths(system.file("extdata", package = "rjd3providers"))
-txt_15 <- txt_series("ABS.csv", series = 15, delimiter = "COMMA")
-txt_09 <- txt_series("ABS.csv", series = "0.2.09.10.M", delimiter = "COMMA")
+if (rjd3jars::check_java_version(silent = TRUE)) {
+    \donttest{
+    set_txt_paths(system.file("extdata", package = "rjd3providers"))
+    txt_15 <- txt_series("ABS.csv", series = 15, delimiter = "COMMA")
+    txt_09 <- txt_series("ABS.csv", series = "0.2.09.10.M", delimiter = "COMMA")
+    }
 }
-\dontshow{\}) # examplesIf}
 }

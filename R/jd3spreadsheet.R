@@ -181,11 +181,13 @@ set_spreadsheet_paths <- function(paths) {
 #'
 #' @export
 #'
-#' @examplesIf rjd3jars::check_java_version(silent = TRUE)
-#' \donttest{
-#' set_spreadsheet_paths(system.file("extdata", package = "rjd3providers"))
-#' xls_all <- spreadsheet_data("Insee.xlsx", 1)
-#' txt_all <- spreadsheet_data("Insee.xlsx", "FRANCE Textile")
+#' @examples
+#' if (rjd3jars::check_java_version(silent = TRUE)) {
+#'     \donttest{
+#'     set_spreadsheet_paths(system.file("extdata", package = "rjd3providers"))
+#'     xls_all <- spreadsheet_data("Insee.xlsx", 1)
+#'     txt_all <- spreadsheet_data("Insee.xlsx", "FRANCE Textile")
+#'     }
 #' }
 spreadsheet_data <- function(
     file,
@@ -254,11 +256,13 @@ spreadsheet_data <- function(
 #'
 #' @export
 #'
-#' @examplesIf rjd3jars::check_java_version(silent = TRUE)
-#' \donttest{
-#' set_spreadsheet_paths(system.file("extdata", package = "rjd3providers"))
-#' xls_s1_3 <- spreadsheet_series("Insee.xlsx", 1, 3)
-#' txt_s1 <- spreadsheet_series("Insee.xlsx", "FRANCE Textile", 1)
+#' @examples
+#' if (rjd3jars::check_java_version(silent = TRUE)) {
+#'     \donttest{
+#'     set_spreadsheet_paths(system.file("extdata", package = "rjd3providers"))
+#'     xls_s1_3 <- spreadsheet_series("Insee.xlsx", 1, 3)
+#'     txt_s1 <- spreadsheet_series("Insee.xlsx", "FRANCE Textile", 1)
+#'     }
 #' }
 spreadsheet_series <- function(
     file,
@@ -327,10 +331,12 @@ spreadsheet_series <- function(
 #'
 #' @export
 #'
-#' @examplesIf rjd3jars::check_java_version(silent = TRUE)
-#' \donttest{
-#' set_spreadsheet_paths(system.file("extdata", package = "rjd3providers"))
-#' print(spreadsheet_content("Insee.xlsx"))
+#' @examples
+#' if (rjd3jars::check_java_version(silent = TRUE)) {
+#'     \donttest{
+#'     set_spreadsheet_paths(system.file("extdata", package = "rjd3providers"))
+#'     print(spreadsheet_content("Insee.xlsx"))
+#'     }
 #' }
 spreadsheet_content <- function(file) {
     jsource <- .spreadsheet_source(file, 0, "None", FALSE, FALSE)
@@ -363,19 +369,21 @@ spreadsheet_content <- function(file) {
 #'
 #' @export
 #'
-#' @examplesIf rjd3jars::check_java_version(silent = TRUE)
-#' \donttest{
-#' set_spreadsheet_paths(system.file("extdata", package = "rjd3providers"))
-#' xls_s1_3 <- spreadsheet_series("Insee.xlsx", 1, 3)
-#' id<-xls_s1_3$moniker$id
-#' source<-spreadsheet_name()
-#' props<-spreadsheet_id_to_properties(xls_s1_3$moniker$id)
-#' props$gathering$period<-4
-#' props$gathering$aggregation<-"Max"
-#' M<-rjd3toolkit::to_ts(spreadsheet_name(), spreadsheet_properties_to_id(props))
-#' props$gathering$aggregation<-"Min"
-#' m<-rjd3toolkit::to_ts(spreadsheet_name(), spreadsheet_properties_to_id(props))
-#' ts.plot(ts.union(M$data,m$data), col=c("red", "blue"))
+#' @examples
+#' if (rjd3jars::check_java_version(silent = TRUE)) {
+#'     \donttest{
+#'     set_spreadsheet_paths(system.file("extdata", package = "rjd3providers"))
+#'     xls_s1_3 <- spreadsheet_series("Insee.xlsx", 1, 3)
+#'     id<-xls_s1_3$moniker$id
+#'     source<-spreadsheet_name()
+#'     props<-spreadsheet_id_to_properties(xls_s1_3$moniker$id)
+#'     props$gathering$period<-4
+#'     props$gathering$aggregation<-"Max"
+#'     M<-rjd3toolkit::to_ts(spreadsheet_name(), spreadsheet_properties_to_id(props))
+#'     props$gathering$aggregation<-"Min"
+#'     m<-rjd3toolkit::to_ts(spreadsheet_name(), spreadsheet_properties_to_id(props))
+#'     ts.plot(ts.union(M$data,m$data), col=c("red", "blue"))
+#'     }
 #' }
 spreadsheet_properties_to_id <- function(props) {
     jset <- .r2jd_spreadsheet_id(props)
@@ -402,12 +410,14 @@ spreadsheet_properties_to_id <- function(props) {
 #'
 #' @seealso [spreadsheet_properties_to_id()]
 #'
-#' @examplesIf rjd3jars::check_java_version(silent = TRUE)
-#' \donttest{
-#' set_spreadsheet_paths(system.file("extdata", package = "rjd3providers"))
-#' xls_s1_3 <- spreadsheet_series("Insee.xlsx", 1, 3)
-#' id<-xls_s1_3$moniker$id
-#' print(spreadsheet_id_to_properties(id))
+#' @examples
+#' if (rjd3jars::check_java_version(silent = TRUE)) {
+#'     \donttest{
+#'     set_spreadsheet_paths(system.file("extdata", package = "rjd3providers"))
+#'     xls_s1_3 <- spreadsheet_series("Insee.xlsx", 1, 3)
+#'     id<-xls_s1_3$moniker$id
+#'     print(spreadsheet_id_to_properties(id))
+#'     }
 #' }
 spreadsheet_id_to_properties <- function(id) {
     jset <- .jcall(
@@ -428,13 +438,15 @@ spreadsheet_id_to_properties <- function(id) {
 #' @returns Returns the new identifier.
 #' @export
 #'
-#' @examplesIf rjd3jars::check_java_version(silent = TRUE)
-#' \donttest{
-#' set_spreadsheet_paths(system.file("extdata", package = "rjd3providers"))
-#' xls_all <- spreadsheet_data("Insee.xlsx", 1)
-#' id<-xls_all$moniker$id
-#' spreadsheet_change_file(id, "test.xlsx")
-#'}
+#' @examples
+#' if (rjd3jars::check_java_version(silent = TRUE)) {
+#'   \donttest{
+#'     set_spreadsheet_paths(system.file("extdata", package = "rjd3providers"))
+#'     xls_all <- spreadsheet_data("Insee.xlsx", 1)
+#'     id <- xls_all$moniker$id
+#'     spreadsheet_change_file(id, "test.xlsx")
+#'   }
+#' }
 spreadsheet_change_file <- function(id, nfile, ofile = NULL) {
     if (is.null(ofile)) {
         ofile <- ""

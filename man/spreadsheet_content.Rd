@@ -17,10 +17,10 @@ organized by worksheet; the output is a list of lists of names.
 Provides the content of a spreadsheet designed for time series.
 }
 \examples{
-\dontshow{if (rjd3jars::check_java_version(silent = TRUE)) withAutoprint(\{ # examplesIf}
-\donttest{
-set_spreadsheet_paths(system.file("extdata", package = "rjd3providers"))
-print(spreadsheet_content("Insee.xlsx"))
+if (rjd3jars::check_java_version(silent = TRUE)) {
+    \donttest{
+    set_spreadsheet_paths(system.file("extdata", package = "rjd3providers"))
+    print(spreadsheet_content("Insee.xlsx"))
+    }
 }
-\dontshow{\}) # examplesIf}
 }

@@ -63,10 +63,10 @@ A ts collection with all the series
 Retrieves all the time series in a text file (.txt, .csv...)
 }
 \examples{
-\dontshow{if (rjd3jars::check_java_version(silent = TRUE)) withAutoprint(\{ # examplesIf}
-\donttest{
-set_txt_paths(system.file("extdata", package = "rjd3providers"))
-all <- txt_data("ABS.csv", delimiter = "COMMA")
+if (rjd3jars::check_java_version(silent = TRUE)) {
+    \donttest{
+    set_txt_paths(system.file("extdata", package = "rjd3providers"))
+    all <- txt_data("ABS.csv", delimiter = "COMMA")
+    }
 }
-\dontshow{\}) # examplesIf}
 }

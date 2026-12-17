@@ -27,12 +27,12 @@ Returns the specified time series
 Retrieves a time series from an xml file
 }
 \examples{
-\dontshow{if (rjd3jars::check_java_version(silent = TRUE)) withAutoprint(\{ # examplesIf}
-\donttest{
-set_xml_paths(system.file("extdata", package = "rjd3providers"))
-xml_1_5 <- xml_series("Prod.xml", 1, 5, charset = "iso-8859-1")
-xml_cn <- xml_series("Prod.xml", "industrial production",
-            "Construction navale", charset = "iso-8859-1")
+if (rjd3jars::check_java_version(silent = TRUE)) {
+    \donttest{
+    set_xml_paths(system.file("extdata", package = "rjd3providers"))
+    xml_1_5 <- xml_series("Prod.xml", 1, 5, charset = "iso-8859-1")
+    xml_cn <- xml_series("Prod.xml", "industrial production",
+                "Construction navale", charset = "iso-8859-1")
+    }
 }
-\dontshow{\}) # examplesIf}
 }

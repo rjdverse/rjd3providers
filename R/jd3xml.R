@@ -117,11 +117,13 @@ set_xml_paths <- function(paths) {
 #'
 #' @export
 #'
-#' @examplesIf rjd3jars::check_java_version(silent = TRUE)
-#' \donttest{
-#' set_xml_paths(system.file("extdata", package = "rjd3providers"))
-#' xml_content("Prod.xml")
-#' print(xml_content)
+#' @examples
+#' if (rjd3jars::check_java_version(silent = TRUE)) {
+#'     \donttest{
+#'     set_xml_paths(system.file("extdata", package = "rjd3providers"))
+#'     xml_content("Prod.xml")
+#'     print(xml_content)
+#'     }
 #' }
 xml_content <- function(file, charset = NULL) {
     jsource <- .xml_source(file, charset)
@@ -153,11 +155,13 @@ xml_content <- function(file, charset = NULL) {
 #' @returns A ts collection with all the series.
 #' @export
 #'
-#' @examplesIf rjd3jars::check_java_version(silent = TRUE)
-#' \donttest{
-#' set_xml_paths(system.file("extdata", package = "rjd3providers"))
-#' xml_1 <- xml_data("Prod.xml", 1, charset = "iso-8859-1")
-#' xml_all <- xml_data("Prod.xml", "industrial production", charset = "iso-8859-1")
+#' @examples
+#' if (rjd3jars::check_java_version(silent = TRUE)) {
+#'     \donttest{
+#'     set_xml_paths(system.file("extdata", package = "rjd3providers"))
+#'     xml_1 <- xml_data("Prod.xml", 1, charset = "iso-8859-1")
+#'     xml_all <- xml_data("Prod.xml", "industrial production", charset = "iso-8859-1")
+#'     }
 #' }
 xml_data <- function(file, collection = 1, charset = NULL, fullNames = FALSE) {
     jsource <- .xml_source(file, charset)
@@ -196,12 +200,14 @@ xml_data <- function(file, collection = 1, charset = NULL, fullNames = FALSE) {
 #' @returns Returns the specified time series
 #' @export
 #'
-#' @examplesIf rjd3jars::check_java_version(silent = TRUE)
-#' \donttest{
-#' set_xml_paths(system.file("extdata", package = "rjd3providers"))
-#' xml_1_5 <- xml_series("Prod.xml", 1, 5, charset = "iso-8859-1")
-#' xml_cn <- xml_series("Prod.xml", "industrial production",
-#'             "Construction navale", charset = "iso-8859-1")
+#' @examples
+#' if (rjd3jars::check_java_version(silent = TRUE)) {
+#'     \donttest{
+#'     set_xml_paths(system.file("extdata", package = "rjd3providers"))
+#'     xml_1_5 <- xml_series("Prod.xml", 1, 5, charset = "iso-8859-1")
+#'     xml_cn <- xml_series("Prod.xml", "industrial production",
+#'                 "Construction navale", charset = "iso-8859-1")
+#'     }
 #' }
 xml_series <- function(
     file,
@@ -251,13 +257,15 @@ xml_series <- function(
 #' @returns The identifier corresponding to the properties.
 #' @export
 #'
-#' @examplesIf rjd3jars::check_java_version(silent = TRUE)
-#' \donttest{
-#' set_xml_paths(system.file("extdata", package = "rjd3providers"))
-#' xml_1_5 <- xml_series("Prod.xml", 1, 5, charset = "iso-8859-1")
-#' q <- xml_id_to_properties(xml_1_5$moniker$id)
-#' q$series <- 50
-#' xml_properties_to_id(q)
+#' @examples
+#' if (rjd3jars::check_java_version(silent = TRUE)) {
+#'     \donttest{
+#'     set_xml_paths(system.file("extdata", package = "rjd3providers"))
+#'     xml_1_5 <- xml_series("Prod.xml", 1, 5, charset = "iso-8859-1")
+#'     q <- xml_id_to_properties(xml_1_5$moniker$id)
+#'     q$series <- 50
+#'     xml_properties_to_id(q)
+#'     }
 #' }
 xml_properties_to_id <- function(props) {
     jset <- .r2jd_xml_properties_to_id(props)
@@ -273,13 +281,15 @@ xml_properties_to_id <- function(props) {
 #' series, charset, fullnames.
 #' @export
 #'
-#' @examplesIf rjd3jars::check_java_version(silent = TRUE)
-#' \donttest{
-#' set_xml_paths(system.file("extdata", package = "rjd3providers"))
-#' xml_1_5 <- xml_series("Prod.xml", 1, 5, charset = "iso-8859-1")
-#' xml_id_to_properties(xml_1_5$moniker$id)
-#' xml_1 <- xml_data("Prod.xml", 1, charset = "iso-8859-1")
-#' xml_id_to_properties(xml_1$moniker$id)
+#' @examples
+#' if (rjd3jars::check_java_version(silent = TRUE)) {
+#'     \donttest{
+#'     set_xml_paths(system.file("extdata", package = "rjd3providers"))
+#'     xml_1_5 <- xml_series("Prod.xml", 1, 5, charset = "iso-8859-1")
+#'     xml_id_to_properties(xml_1_5$moniker$id)
+#'     xml_1 <- xml_data("Prod.xml", 1, charset = "iso-8859-1")
+#'     xml_id_to_properties(xml_1$moniker$id)
+#'     }
 #' }
 xml_id_to_properties <- function(id) {
     jset <- .jcall(
@@ -300,12 +310,14 @@ xml_id_to_properties <- function(id) {
 #' @returns The new identifier.
 #' @export
 #'
-#' @examplesIf rjd3jars::check_java_version(silent = TRUE)
-#' \donttest{
-#' set_xml_paths(system.file("extdata", package = "rjd3providers"))
-#' xml_1_5 <- xml_series("Prod.xml", 1, 5, charset = "iso-8859-1")
-#' id<-xml_1_5$moniker$id
-#' xml_change_file(id, "test.xml")
+#' @examples
+#' if (rjd3jars::check_java_version(silent = TRUE)) {
+#'     \donttest{
+#'     set_xml_paths(system.file("extdata", package = "rjd3providers"))
+#'     xml_1_5 <- xml_series("Prod.xml", 1, 5, charset = "iso-8859-1")
+#'     id<-xml_1_5$moniker$id
+#'     xml_change_file(id, "test.xml")
+#'     }
 #' }
 xml_change_file <- function(id, nfile, ofile = NULL) {
     if (is.null(ofile)) {

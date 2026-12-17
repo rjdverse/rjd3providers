@@ -25,14 +25,14 @@ additional parameters (partial aggregation and suppression of
 leading/trailing missing values).
 }
 \examples{
-\dontshow{if (rjd3jars::check_java_version(silent = TRUE)) withAutoprint(\{ # examplesIf}
-\donttest{
-set_spreadsheet_paths(system.file("extdata", package = "rjd3providers"))
-xls_s1_3 <- spreadsheet_series("Insee.xlsx", 1, 3)
-id<-xls_s1_3$moniker$id
-print(spreadsheet_id_to_properties(id))
+if (rjd3jars::check_java_version(silent = TRUE)) {
+    \donttest{
+    set_spreadsheet_paths(system.file("extdata", package = "rjd3providers"))
+    xls_s1_3 <- spreadsheet_series("Insee.xlsx", 1, 3)
+    id<-xls_s1_3$moniker$id
+    print(spreadsheet_id_to_properties(id))
+    }
 }
-\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=spreadsheet_properties_to_id]{spreadsheet_properties_to_id()}}
